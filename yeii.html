@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+    <title>OPEN WHEN ITS </title>
+    <style>
+  .my-section {
+    background-image: url('https://wallpapers.com/images/hd/sanrio-fairy-friends-d9xvw2bef07zl5ar.jpg');
+    background-size: cover;       /* Scale to cover entire area */
+    background-position: center;  /* Center the image */
+    width: 100vw;                 /* Full viewport width */
+    height: 100vh;                /* Full viewport height */
+    display: flex;                /* Center content */
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .my-section h1 {
+    color: white;                 /* Make text readable */
+    font-size: 2em;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+  }
+
+  /* Media query for portrait 9:16 ratio */
+  @media screen and (max-aspect-ratio: 9/16) {
+    .my-section {
+      background-size: contain;   /* Adjust scaling for tall portrait screens */
+      background-repeat: no-repeat;
+      background-color: black;    /* Fill empty space if image doesn’t cover */
+    }
+  }
+</style>
+
+<div class="my-section">
+  <h1>Content inside with background</h1>
+</div>
+
+
+<div class="my-section">
+  <h1>Content inside with background</h1>
+</div>
+
+    <style> 
+    body { font-family: Arial, sans-serif;
+     color: black; text-align: center; padding-top: 100px;
+      } h1 { font-size: 3em; margin-bottom: 20px;
+       } 
+</style>
+
+    </style>
+    </head> <body> <h1>Open when its-</h1> <div id="countdown"></div>
+        <!-- Countdown Timer -->
+<div class="countdown-wrapper">
+  <div class="time-box">
+    <div class="number" id="days">0</div>
+    <div class="label">Days</div>
+  </div>
+  <div class="time-box">
+    <div class="number" id="hours">0</div>
+    <div class="label">Hours</div>
+  </div>
+  <div class="time-box">
+    <div class="number" id="minutes">0</div>
+    <div class="label">Minutes</div>
+  </div>
+  <div class="time-box">
+    <div class="number" id="seconds">0</div>
+    <div class="label">Seconds</div>
+  </div>
+</div>
+
+<style>
+  .countdown-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    background-color: #f9f9f9;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  .time-box { text-align: center; min-width: 100px; }
+  .time-box .number { font-size: 3em; font-weight: bold; color: #d60000; margin-bottom: 10px; }
+  .time-box .label { font-size: 1em; color: #333; text-transform: uppercase; letter-spacing: 1px; }
+</style>
+
+<script>
+  function updateCountdown() {
+    const now = new Date();
+    const nextYear = now.getFullYear() + 1;
+    const newYear = new Date(`January 1, ${nextYear} 00:00:00`);
+    const diff = newYear - now;
+
+    if (diff <= 0) {
+      document.querySelector('.countdown-wrapper').innerHTML = "<h2>🎉 Happy New Year! 🎉</h2>";
+      clearInterval(timer);
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("days").textContent = days;
+    document.getElementById("hours").textContent = hours.toString().padStart(2, '0');
+    document.getElementById("minutes").textContent = minutes.toString().padStart(2, '0');
+    document.getElementById("seconds").textContent = seconds.toString().padStart(2, '0');
+  }
+
+  const timer = setInterval(updateCountdown, 1000);
+  updateCountdown();
+</script>
+
+</html>
